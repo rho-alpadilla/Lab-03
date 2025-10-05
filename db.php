@@ -1,7 +1,6 @@
 <?php
-// db.php
 $host = 'localhost';
-$db   = 'yourusername_validation'; // <- REPLACE with <your username>_validation
+$db   = 'cit173n_rtp_validation'; 
 $user = 'student';
 $pass = '123qwe';
 $charset = 'utf8mb4';
@@ -16,7 +15,6 @@ $options = [
 try {
     $pdo = new PDO($dsn, $user, $pass, $options);
 } catch (PDOException $e) {
-    // show a friendly message and stop
     http_response_code(500);
     echo "Database connection failed: " . htmlspecialchars($e->getMessage());
     exit;

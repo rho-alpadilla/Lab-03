@@ -1,5 +1,5 @@
 <?php
-// edit.php
+
 require 'db.php';
 
 function h($s){ return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
@@ -10,7 +10,7 @@ if ($id <= 0) {
     exit;
 }
 
-// fetch user
+
 $stmt = $pdo->prepare('SELECT * FROM users WHERE id = :id');
 $stmt->execute(['id' => $id]);
 $user = $stmt->fetch();
@@ -25,7 +25,6 @@ $name = $user['name'];
 $email = $user['email'];
 $birthday = $user['birthday'];
 
-// handle POST for update
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = trim($_POST['name'] ?? '');
     $email = trim($_POST['email'] ?? '');
@@ -37,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($birthday === '') $errors[] = 'Birthday is required.';
     elseif (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $birthday) || !strtotime($birthday)) $errors[] = 'Birthday must be a valid date (YYYY-MM-DD).';
 
-    // Unique email check for UPDATE (exclude current id)
+
     if (empty($errors)) {
         $stmt = $pdo->prepare('SELECT COUNT(*) FROM users WHERE email = :email AND id != :id');
         $stmt->execute(['email' => $email, 'id' => $id]);

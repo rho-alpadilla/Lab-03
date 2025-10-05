@@ -1,5 +1,5 @@
 <?php
-// index.php
+
 require 'db.php';
 
 $errors = [];
@@ -16,13 +16,13 @@ function calc_age($dob) {
     return $now->diff($d)->y;
 }
 
-// Handle POST = adding a new user
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = trim($_POST['name'] ?? '');
     $email = trim($_POST['email'] ?? '');
     $birthday = trim($_POST['birthday'] ?? '');
 
-    // Validation
+
     if ($name === '') {
         $errors[] = 'Name is required.';
     }
@@ -31,21 +31,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors[] = 'Email is not valid.';
     }
-    // birthday should be YYYY-MM-DD; input type=date will give that
+
     if ($birthday === '') {
         $errors[] = 'Birthday is required.';
     } elseif (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $birthday) || !strtotime($birthday)) {
         $errors[] = 'Birthday must be a valid date (YYYY-MM-DD).';
     }
 
-    // Step-by-step unique email check (INSERT)
+
     if (empty($errors)) {
-        // 1) Prepare a SELECT to see if email exists
+
         $stmt = $pdo->prepare('SELECT COUNT(*) FROM users WHERE email = :email');
         $stmt->execute(['email' => $email]);
         $count = (int)$stmt->fetchColumn();
 
-        // 2) If exists -> error, else -> insert
         if ($count > 0) {
             $errors[] = 'That email already exists in the database.';
         } else {
@@ -55,14 +54,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'birthday' => $birthday,
                 'email' => $email
             ]);
-            // redirect to avoid form re-submit
+
             header('Location: index.php');
             exit;
         }
     }
 }
 
-// Fetch all users
 $users = $pdo->query('SELECT * FROM users ORDER BY name ASC')->fetchAll();
 ?>
 <!doctype html>
